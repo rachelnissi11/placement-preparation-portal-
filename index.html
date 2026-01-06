@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Preparation Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Auth Page -->
+    <div class="auth-page" id="authPage">
+        <div class="container">
+            <div class="left-panel">
+                <h1>🚀 Placement Portal</h1>
+                <p>Your ultimate destination for placement success. Master coding, ace interviews, and land your dream job with our comprehensive preparation platform!</p>
+            </div>
+            <div class="right-panel">
+                <!-- Login Form -->
+                <div class="form-container" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <p>Login to continue your preparation journey</p>
+                    <form onsubmit="return handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <div id="loginError" class="error"></div>
+                        <button type="submit" class="btn">Login</button>
+                    </form>
+                    <div class="toggle-form">
+                        Don't have an account? <a onclick="showRegister()">Register here</a>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-container hidden" id="registerForm">
+                    <h2>Get Started</h2>
+                    <p>Create your account and start preparing</p>
+                    <form onsubmit="return handleRegister(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="regName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="regPassword" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="regConfirmPassword" required>
+                        </div>
+                        <div id="registerError" class="error"></div>
+                        <button type="submit" class="btn">Register</button>
+                    </form>
+                    <div class="toggle-form">
+                        Already have an account? <a onclick="showLogin()">Login here</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <div class="logo">🎯 PlacePrep</div>
+                <div class="nav-links">
+                    <a onclick="showSection('home')" class="active">Home</a>
+                    <a onclick="showSection('quizzes')">Quizzes</a>
+                    <a onclick="showSection('coding')">Coding</a>
+                    <a onclick="showSection('interview')">Interview</a>
+                    <a onclick="showSection('progress')">Progress</a>
+                    <a onclick="showSection('resume')">Resume</a>
+                </div>
+            </div>
+            <div class="user-section">
+                <span class="user-name" id="userName"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <!-- Home Section -->
+            <div class="section active" id="homeSection">
+                <div class="welcome-section">
+                    <h1>Welcome back, <span id="welcomeName"></span>! 👋</h1>
+                    <p>Ready to ace your placements? Let's continue your preparation journey!</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Quizzes Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">156</div>
+                        <div class="stat-label">Problems Solved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">89%</div>
+                        <div class="stat-label">Average Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Quick Access</h2>
+                <div class="cards-grid">
+                    <div class="feature-card" onclick="showSection('quizzes')">
+                        <div class="card-icon">📝</div>
+                        <h3>Take a Quiz</h3>
+                        <p>Test your knowledge with company-specific aptitude tests and technical quizzes</p>
+                        <button class="start-btn">Start Now</button>
+                    </div>
+                    <div class="feature-card" onclick="showSection('coding')">
+                        <div class="card-icon">💻</div>
+                        <h3>Coding Practice</h3>
+                        <p>Solve DSA problems and improve your coding skills with real interview questions</p>
+                        <button class="start-btn">Start Coding</button>
+                    </div>
+                    <div class="feature-card" onclick="showSection('interview')">
+                        <div class="card-icon">🎤</div>
+                        <h3>Mock Interview</h3>
+                        <p>Practice with AI-powered mock interviews and get instant feedback</p>
+                        <button class="start-btn">Begin Interview</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quizzes Section -->
+            <div class="section" id="quizzesSection">
+                <h2 class="section-title">📝 Available Quizzes</h2>
+                
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Aptitude & Logical Reasoning</div>
+                        <span class="difficulty easy">Easy</span>
+                    </div>
+                    <div class="quiz-meta">⏱️ 30 minutes • 📊 25 questions • 🎯 100 points</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Test your quantitative aptitude, logical reasoning, and analytical skills</p>
+                    <button class="start-btn">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Data Structures & Algorithms</div>
+                        <span class="difficulty medium">Medium</span>
+                    </div>
+                    <div class="quiz-meta">⏱️ 45 minutes • 📊 30 questions • 🎯 150 points</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Arrays, LinkedLists, Trees, Graphs, Sorting, and Searching algorithms</p>
+                    <button class="start-btn">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Operating Systems & DBMS</div>
+                        <span class="difficulty medium">Medium</span>
+                    </div>
+                    <div class="quiz-meta">⏱️ 40 minutes • 📊 35 questions • 🎯 140 points</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Core CS fundamentals including OS concepts and database management</p>
+                    <button class="start-btn">Start Quiz</button>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">System Design & Architecture</div>
+                        <span class="difficulty hard">Hard</span>
+                    </div>
+                    <div class="quiz-meta">⏱️ 60 minutes • 📊 20 questions • 🎯 200 points</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Advanced concepts in scalability, microservices, and system architecture</p>
+                    <button class="start-btn">Start Quiz</button>
+                </div>
+            </div>
+
+            <!-- Coding Practice Section -->
+            <div class="section" id="codingSection">
+                <h2 class="section-title">💻 Coding Challenges</h2>
+                
+                <div class="coding-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Two Sum Problem</div>
+                        <span class="difficulty easy">Easy</span>
+                    </div>
+                    <div class="quiz-meta">🏷️ Arrays • Hash Map • 🔥 Popular</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Given an array of integers, return indices of two numbers that add up to a target</p>
+                    <button class="start-btn">Solve Now</button>
+                </div>
+
+                <div class="coding-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Reverse Linked List</div>
+                        <span class="difficulty easy">Easy</span>
+                    </div>
+                    <div class="quiz-meta">🏷️ Linked List • Pointers • 🔥 Asked in Google</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Reverse a singly linked list iteratively and recursively</p>
+                    <button class="start-btn">Solve Now</button>
+                </div>
+
+                <div class="coding-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Binary Tree Level Order Traversal</div>
+                        <span class="difficulty medium">Medium</span>
+                    </div>
+                    <div class="quiz-meta">🏷️ Trees • BFS • 🔥 Asked in Amazon</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Return the level order traversal of binary tree nodes' values</p>
+                    <button class="start-btn">Solve Now</button>
+                </div>
+
+                <div class="coding-card">
+                    <div class="quiz-header">
+                        <div class="quiz-title">Median of Two Sorted Arrays</div>
+                        <span class="difficulty hard">Hard</span>
+                    </div>
+                    <div class="quiz-meta">🏷️ Binary Search • Arrays • 🔥 Asked in Microsoft</div>
+                    <p style="color: #a0a0c0; margin-bottom: 15px;">Find the median of two sorted arrays with O(log(m+n)) complexity</p>
+                    <button class="start-btn">Solve Now</button>
+                </div>
+            </div>
+
+            <!-- Mock Interview Section -->
+            <div class="section" id="interviewSection">
+                <h2 class="section-title">🎤 Mock Interview Preparation</h2>
+                
+                <div class="interview-tips">
+                    <h3 style="color: white; margin-bottom: 20px;">Interview Tips & Common Questions</h3>
+                    
+                    <div class="tip-item">
+                        <h4 style="margin-bottom: 10px;">Tell me about yourself</h4>
+                        <p style="color: #a0a0c0;">Start with your educational background, mention key projects, highlight relevant skills, and express your career goals.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4 style="margin-bottom: 10px;">What are your strengths and weaknesses?</h4>
+                        <p style="color: #a0a0c0;">Be honest but strategic. Mention strengths relevant to the role and frame weaknesses as areas you're actively improving.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4 style="margin-bottom: 10px;">Why should we hire you?</h4>
+                        <p style="color: #a0a0c0;">Align your skills and experiences with the job requirements. Show enthusiasm and explain how you'll add value.</p>
+                    </div>
+                    
+                    <div class="tip-item">
+                        <h4 style="margin-bottom: 10px;">Describe a challenging project</h4>
+                        <p style="color: #a0a0c0;">Use the STAR method (Situation, Task, Action, Result). Focus on your problem-solving approach and impact.</p>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Technical Round</h3>
+                        <p>Practice DSA questions, system design, and technical problem-solving</p>
+                        <button class="start-btn">Start Practice</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon">💼</div>
+                        <h3>HR Round</h3>
+                        <p>Master behavioral questions and company-specific scenarios</p>
+                        <button class="start-btn">Start Practice</button>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon">🗣️</div>
+                        <h3>Group Discussion</h3>
+                        <p>Prepare for GD rounds with current topics and best practices</p>
+                        <button class="start-btn">Start Practice</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracking Section -->
+            <div class="section" id="progressSection">
+                <h2 class="section-title">📊 Your Progress</h2>
+                
+                <div class="progress-section">
+                    <h3 style="color: white; margin-bottom: 25px;">Skill Development</h3>
+                    
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Data Structures & Algorithms</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Aptitude & Reasoning</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>System Design</span>
+                            <span>60%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Database Management</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Interview Skills</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="margin-top: 30px;">
+                    <div class="stat-card">
+                        <div class="stat-number">324</div>
+                        <div class="stat-label">Total Problems Solved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">48</div>
+                        <div class="stat-label">Quizzes Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">16h</div>
+                        <div class="stat-label">Learning Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Current Streak</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resume Builder Section -->
+            <div class="section" id="resumeSection">
+                <h2 class="section-title">📄 Resume Builder</h2>
+                
+                <div class="resume-builder">
+                    <h3 style="color: white; margin-bottom: 25px;">Create Your Professional Resume</h3>
+                    
+                    <form onsubmit="return generateResume(event)">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">Personal Information</h4>
+                        <div class="form-row">
+                            <input type="text" class="resume-input" placeholder="Full Name" required>
+                            <input type="email" class="resume-input" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="tel" class="resume-input" placeholder="Phone Number" required>
+                            <input type="text" class="resume-input" placeholder="LinkedIn Profile">
+                        </div>
+
+                        <h4 style="color: #667eea; margin: 25px 0 15px;">Education</h4>
+                        <div class="form-row">
+                            <input type="text" class="resume-input" placeholder="Degree" required>
+                            <input type="text" class="resume-input" placeholder="University/College" required>
+                        </div>
+                        <div class="form-row">
+                            <input type="text" class="resume-input" placeholder="Year of Graduation">
+                            <input type="text" class="resume-input" placeholder="CGPA/Percentage">
+                        </div>
+
+                        <h4 style="color: #667eea; margin: 25px 0 15px;">Skills</h4>
+                        <textarea class="resume-input" placeholder="Enter your technical skills (e.g., Python, Java, React, SQL)" required></textarea>
+
+                        <h4 style="color: #667eea; margin: 25px 0 15px;">Projects</h4>
+                        <input type="text" class="resume-input" placeholder="Project Title" style="margin-bottom: 15px;">
+                        <textarea class="resume-input" placeholder="Project Description and Technologies Used" style="margin-bottom: 15px;"></textarea>
+
+                        <h4 style="color: #667eea; margin: 25px 0 15px;">Experience (if any)</h4>
+                        <input type="text" class="resume-input" placeholder="Company Name / Internship" style="margin-bottom: 15px;">
+                        <textarea class="resume-input" placeholder="Role and Responsibilities"></textarea>
+
+                        <h4 style="color: #667eea; margin: 25px 0 15px;">Achievements</h4>
+                        <textarea class="resume-input" placeholder="List your achievements, certifications, and awards"></textarea>
+
+                        <button type="submit" class="btn" style="margin-top: 30px;">Generate Resume</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
